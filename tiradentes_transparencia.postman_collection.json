@@ -1,0 +1,1131 @@
+{
+  "info": {
+    "name": "Portal da Transparência — Tiradentes/MG",
+    "description": "API do Portal da Transparência da Prefeitura Municipal de Tiradentes/MG.\n\nBase URL: https://ptn.tiradentes.mg.gov.br\n\nTodos os endpoints retornam JSON com formato padrão:\n{\n  \"erros\": [],\n  \"mensagens\": [],\n  \"resultado\": { ... }\n}\n\nParâmetros obrigatórios estão habilitados. Opcionais estão desabilitados — ative conforme necessário.\n\nDocumentação Relatórios: https://ptn.tiradentes.mg.gov.br/api/relatorios/manual_relatorios\nDocumentação Dados Complementares: https://ptn.tiradentes.mg.gov.br/api/dados_complementares/manual_dados_complementares",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://ptn.tiradentes.mg.gov.br",
+      "type": "string"
+    },
+    {
+      "key": "exercicio",
+      "value": "2024",
+      "type": "string",
+      "description": "Ano do exercício fiscal (4 dígitos)"
+    },
+    {
+      "key": "unidade_gestora",
+      "value": "1",
+      "type": "string",
+      "description": "ID da unidade gestora"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Receita",
+      "description": "Dados relativos ao lançamento e o recebimento de toda a receita das unidades gestoras, inclusive referente a recursos extraordinários.",
+      "item": [
+        {
+          "name": "GET Receita",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/relatorios/receita?exercicio={{exercicio}}&unidade_gestora={{unidade_gestora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "relatorios",
+                "receita"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal. Tipo N — 4 dígitos. Ex: 2024",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora. Tipo N. Consulte o endpoint de Unidades Gestoras.",
+                  "disabled": false
+                },
+                {
+                  "key": "mes_inicial",
+                  "value": "01",
+                  "description": "[OPCIONAL] Mês inicial do filtro. Tipo M — número de 01 a 12.",
+                  "disabled": true
+                },
+                {
+                  "key": "mes_final",
+                  "value": "12",
+                  "description": "[OPCIONAL] Mês final do filtro. Tipo M — número de 01 a 12.",
+                  "disabled": true
+                },
+                {
+                  "key": "codigo_da_receita",
+                  "value": "",
+                  "description": "[OPCIONAL] Código da receita. Tipo N. Consulte a API de dados complementares.",
+                  "disabled": true
+                },
+                {
+                  "key": "fonte_de_recurso",
+                  "value": "",
+                  "description": "[OPCIONAL] ID da fonte de recurso. Tipo N. Consulte a API de dados complementares.",
+                  "disabled": true
+                },
+                {
+                  "key": "co_tce",
+                  "value": "",
+                  "description": "[OPCIONAL] ID do CO TCE. Tipo N. Requer fonte_de_recurso preenchido.",
+                  "disabled": true
+                },
+                {
+                  "key": "co_aux",
+                  "value": "",
+                  "description": "[OPCIONAL] ID do CO AUX. Tipo N. Requer fonte_de_recurso preenchido.",
+                  "disabled": true
+                },
+                {
+                  "key": "historico",
+                  "value": "",
+                  "description": "[OPCIONAL] Texto livre para filtrar pelo histórico. Tipo T.",
+                  "disabled": true
+                },
+                {
+                  "key": "filtrar_por_covid",
+                  "value": "N",
+                  "description": "[OPCIONAL] Filtrar apenas por despesas COVID. Tipo L — S ou N. Default: N.",
+                  "disabled": true
+                },
+                {
+                  "key": "filtrar_por_fundeb",
+                  "value": "N",
+                  "description": "[OPCIONAL] Filtrar apenas por FUNDEB. Tipo L — S ou N. Default: N. Não combinar com filtrar_por_covid=S.",
+                  "disabled": true
+                },
+                {
+                  "key": "exibir_deducoes",
+                  "value": "S",
+                  "description": "[OPCIONAL] Exibir deduções da receita (só considerado quando filtrar_por_fundeb=S). Tipo L — S ou N. Default: S.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Retorna os lançamentos e recebimentos de receita das unidades gestoras.\n\n**Obrigatórios:** exercicio, unidade_gestora\n\n**Resposta:** resultado.receitas[] com campos: codigoDaReceita, nome, data, tipoDeMinuta, fonteDeRecursos, coTce, coAux, historico, valor"
+          },
+          "response": [
+            {
+              "name": "Exemplo de resposta",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"erros\": [],\n  \"mensagens\": [],\n  \"resultado\": {\n    \"receitas\": [\n      {\n        \"codigoDaReceita\": \"11125001\",\n        \"nome\": \"IMPOSTO SOBRE A PROPRIEDADE PREDIAL E TERRITORIAL URBANA - IPTU\",\n        \"data\": \"2024-01-02\",\n        \"tipoDeMinuta\": \"Arrecadação\",\n        \"fonteDeRecursos\": \"1.500.000 - RECURSOS NÃO VINCULADOS DE IMPOSTOS\",\n        \"coTce\": \"0000 - SEM ACOMPANHAMENTO\",\n        \"coAux\": \"0000 - SEM ACOMPANHAMENTO\",\n        \"historico\": \"ARRECADAÇÃO DE HOJE/CAIXA - ARRECADAÇÃO NESTA DATA\",\n        \"valor\": 1295.15\n      }\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Despesa",
+      "description": "Dados da despesa realizada, referentes ao bem fornecido ou ao serviço prestado, à pessoa física ou jurídica beneficiária do pagamento e, quando for o caso, ao procedimento licitatório realizado.",
+      "item": [
+        {
+          "name": "GET Despesa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/relatorios/despesa?exercicio={{exercicio}}&unidade_gestora={{unidade_gestora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "relatorios",
+                "despesa"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal. Tipo N — 4 dígitos. Ex: 2024",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora. Tipo N. Consulte o endpoint de Unidades Gestoras.",
+                  "disabled": false
+                },
+                {
+                  "key": "empenho",
+                  "value": "",
+                  "description": "[OPCIONAL] Número do empenho. Tipo N — 8 dígitos.",
+                  "disabled": true
+                },
+                {
+                  "key": "data_do_empenho_inicial",
+                  "value": "",
+                  "description": "[OPCIONAL] Data inicial do empenho. Tipo D — formato yyyy-mm-dd. Ex: 2024-01-01",
+                  "disabled": true
+                },
+                {
+                  "key": "data_do_empenho_final",
+                  "value": "",
+                  "description": "[OPCIONAL] Data final do empenho. Tipo D — formato yyyy-mm-dd. Ex: 2024-12-31",
+                  "disabled": true
+                },
+                {
+                  "key": "data_de_liquidacao_inicial",
+                  "value": "",
+                  "description": "[OPCIONAL] Data inicial de liquidação. Tipo D — formato yyyy-mm-dd.",
+                  "disabled": true
+                },
+                {
+                  "key": "data_de_liquidacao_final",
+                  "value": "",
+                  "description": "[OPCIONAL] Data final de liquidação. Tipo D — formato yyyy-mm-dd.",
+                  "disabled": true
+                },
+                {
+                  "key": "data_de_pagamento_inicial",
+                  "value": "",
+                  "description": "[OPCIONAL] Data inicial de pagamento. Tipo D — formato yyyy-mm-dd.",
+                  "disabled": true
+                },
+                {
+                  "key": "data_de_pagamento_final",
+                  "value": "",
+                  "description": "[OPCIONAL] Data final de pagamento. Tipo D — formato yyyy-mm-dd.",
+                  "disabled": true
+                },
+                {
+                  "key": "unidade_orcamentaria",
+                  "value": "",
+                  "description": "[OPCIONAL] ID da unidade orçamentária. Tipo N. Consulte o endpoint de Unidades Orçamentárias.",
+                  "disabled": true
+                },
+                {
+                  "key": "funcao",
+                  "value": "",
+                  "description": "[OPCIONAL] ID da função. Tipo N. Consulte o endpoint de Funções.",
+                  "disabled": true
+                },
+                {
+                  "key": "subfuncao",
+                  "value": "",
+                  "description": "[OPCIONAL] ID da subfunção. Tipo N. Consulte o endpoint de Subfunções.",
+                  "disabled": true
+                },
+                {
+                  "key": "programa",
+                  "value": "",
+                  "description": "[OPCIONAL] ID do programa. Tipo N. Consulte o endpoint de Programa.",
+                  "disabled": true
+                },
+                {
+                  "key": "projeto",
+                  "value": "",
+                  "description": "[OPCIONAL] ID do projeto. Tipo N. Consulte o endpoint de Projeto.",
+                  "disabled": true
+                },
+                {
+                  "key": "categoria_economica",
+                  "value": "",
+                  "description": "[OPCIONAL] ID da categoria econômica. Tipo N. Consulte o endpoint de Categorias Econômicas.",
+                  "disabled": true
+                },
+                {
+                  "key": "fonte_de_recurso",
+                  "value": "",
+                  "description": "[OPCIONAL] ID da fonte de recurso. Tipo N. Consulte a API de dados complementares.",
+                  "disabled": true
+                },
+                {
+                  "key": "co_tce",
+                  "value": "",
+                  "description": "[OPCIONAL] ID do CO TCE. Tipo N. Requer fonte_de_recurso preenchido.",
+                  "disabled": true
+                },
+                {
+                  "key": "co_aux",
+                  "value": "",
+                  "description": "[OPCIONAL] ID do CO AUX. Tipo N. Requer fonte_de_recurso preenchido.",
+                  "disabled": true
+                },
+                {
+                  "key": "tipo_de_despesa",
+                  "value": "",
+                  "description": "[OPCIONAL] ID do tipo de despesa. Tipo N. Consulte o endpoint de Categorias Econômicas.",
+                  "disabled": true
+                },
+                {
+                  "key": "credor",
+                  "value": "",
+                  "description": "[OPCIONAL] Nome do credor. Tipo T — texto livre.",
+                  "disabled": true
+                },
+                {
+                  "key": "historico",
+                  "value": "",
+                  "description": "[OPCIONAL] Histórico. Tipo T — texto livre.",
+                  "disabled": true
+                },
+                {
+                  "key": "tipo_de_empenho",
+                  "value": "",
+                  "description": "[OPCIONAL] ID do tipo de empenho. Tipo N. Consulte o endpoint de Tipos de Empenhos.",
+                  "disabled": true
+                },
+                {
+                  "key": "filtrar_por_covid",
+                  "value": "N",
+                  "description": "[OPCIONAL] Filtrar por COVID. Tipo L — S ou N. Default: N. Não combinar com filtrar_por_fundeb=S.",
+                  "disabled": true
+                },
+                {
+                  "key": "filtrar_por_fundeb",
+                  "value": "N",
+                  "description": "[OPCIONAL] Filtrar por FUNDEB. Tipo L — S ou N. Default: N. Não combinar com filtrar_por_covid=S.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Retorna as despesas realizadas com detalhes de empenho, liquidação, pagamento, credor, itens de licitação e arquivos.\n\n**Obrigatórios:** exercicio, unidade_gestora\n\n**Resposta:** resultado.despesas[] com objetos contendo: dadosPrincipais, notasFiscais, itensDaLicitacao, empenhoESubempenhos, detalhamentoDasDiarias, arquivosDaDespesa"
+          },
+          "response": [
+            {
+              "name": "Exemplo de resposta",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"erros\": [],\n  \"mensagens\": [],\n  \"resultado\": {\n    \"despesas\": [\n      {\n        \"dadosPrincipais\": {\n          \"licitacao\": \"00005922 / B\",\n          \"modalidade\": \"Dispensa - 00332022\",\n          \"requisicaoDeCompra\": \"22001128000\",\n          \"empenho\": \"00001-000\",\n          \"tipo\": \"EO - Empenho Ordinário\",\n          \"exercicio\": 2024,\n          \"dataDoEmpenho\": \"2024-01-02\",\n          \"dataDeLiquidacao\": \"2024-01-31\",\n          \"dataDePagamento\": \"2024-02-08\",\n          \"referencia\": \"00002000\",\n          \"unidade\": \"02.008.002 - SECRETARIA MUNICIPAL DE CULTURA E TURISMO\",\n          \"funcao\": \"13 - CULTURA\",\n          \"subfuncao\": \"122 - ADMINISTRACAO GERAL\",\n          \"programa\": \"0402 - ATIVIDADE ADMINISTRATIVA GERAL\",\n          \"projetoAtividade\": \"2108 - DESPESAS ADMINISTRATIVAS CULTURA E TURISMO\",\n          \"categoriaEconomica\": \"3.3.90.14.00 - DIÁRIAS - CIVIL\",\n          \"tipoDeDespesa\": \"04 - DIÁRIAS DE SECRETÁRIOS\",\n          \"fonteDeRecurso\": \"1.500.000 - RECURSOS NÃO VINCULADOS DE IMPOSTOS\",\n          \"coTce\": \"0000 - SEM ACOMPANHAMENTO\",\n          \"coAux\": \"0000 - SEM ACOMPANHAMENTO\",\n          \"valor\": 375,\n          \"descontos\": [],\n          \"credor\": \"NOME DO CREDOR - CPF/CNPJ: ***\",\n          \"cargo\": \"\",\n          \"historico\": \"IMPORTÂNCIA EMPENHADA REF. A DESPESA...\"\n        },\n        \"notasFiscais\": [],\n        \"itensDaLicitacao\": [],\n        \"empenhoESubempenhos\": [],\n        \"detalhamentoDasDiarias\": [],\n        \"arquivosDaDespesa\": []\n      }\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Orçamento Anual de Receita",
+      "description": "O orçamento anual de receita visa concretizar os objetivos e metas de receita propostas no Plano Plurianual (PPA), segundo as diretrizes estabelecidas pela Lei de Diretrizes Orçamentárias (LDO), durante o ano.",
+      "item": [
+        {
+          "name": "GET Orçamento Anual de Receita",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/relatorios/orcamento_anual_de_receita?exercicio={{exercicio}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "relatorios",
+                "orcamento_anual_de_receita"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal. Tipo N — 4 dígitos. Ex: 2024",
+                  "disabled": false
+                },
+                {
+                  "key": "codigo_da_receita",
+                  "value": "",
+                  "description": "[OPCIONAL] Código da receita para filtrar. Tipo N. Consulte a API de dados complementares.",
+                  "disabled": true
+                },
+                {
+                  "key": "detalhar_fonte",
+                  "value": "N",
+                  "description": "[OPCIONAL] Detalhar a fonte da receita. Tipo L — S ou N. Default: N.",
+                  "disabled": true
+                },
+                {
+                  "key": "nome_da_receita",
+                  "value": "",
+                  "description": "[OPCIONAL] Nome da receita para filtrar. Tipo T — texto livre.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Retorna as receitas previstas na Lei Orçamentária Anual (LOA).\n\n**Obrigatórios:** exercicio\n\n**Resposta:** resultado.orcamentoAnualDeReceita[] com campos: codigoDaReceita, nomeReceita, tipoDeContaDaReceita, ensino, saude, pessoal, valor"
+          },
+          "response": [
+            {
+              "name": "Exemplo de resposta",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"erros\": [],\n  \"mensagens\": [],\n  \"resultado\": {\n    \"orcamentoAnualDeReceita\": [\n      {\n        \"codigoDaReceita\": \"95.1.7.2.1.52.0.1\",\n        \"nomeReceita\": \"COTA-PARTE DO IPI - MUNICÍPIOS - PRINCIPAL\",\n        \"tipoDeContaDaReceita\": \"Analítica\",\n        \"ensino\": \"S\",\n        \"saude\": \"S\",\n        \"pessoal\": \"S\",\n        \"valor\": 150000\n      }\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Orçamento Anual de Despesa",
+      "description": "Despesas fixadas constantes na Lei Orçamentária Anual.",
+      "item": [
+        {
+          "name": "GET Orçamento Anual de Despesa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/relatorios/orcamento_anual_de_despesa?exercicio={{exercicio}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "relatorios",
+                "orcamento_anual_de_despesa"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal. Tipo N — 4 dígitos. Ex: 2024",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_orcamentaria",
+                  "value": "",
+                  "description": "[OPCIONAL] ID da unidade orçamentária. Tipo N. Consulte o endpoint de Unidades Orçamentárias.",
+                  "disabled": true
+                },
+                {
+                  "key": "funcao",
+                  "value": "",
+                  "description": "[OPCIONAL] ID da função. Tipo N. Consulte o endpoint de Funções.",
+                  "disabled": true
+                },
+                {
+                  "key": "subfuncao",
+                  "value": "",
+                  "description": "[OPCIONAL] ID da subfunção. Tipo N. Consulte o endpoint de Subfunções.",
+                  "disabled": true
+                },
+                {
+                  "key": "programa",
+                  "value": "",
+                  "description": "[OPCIONAL] ID do programa. Tipo N. Consulte o endpoint de Programa.",
+                  "disabled": true
+                },
+                {
+                  "key": "projeto",
+                  "value": "",
+                  "description": "[OPCIONAL] ID do projeto. Tipo N. Consulte o endpoint de Projeto.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Retorna as despesas fixadas na Lei Orçamentária Anual com saldo atual.\n\n**Obrigatórios:** exercicio\n\n**Resposta:** resultado.orcamentoAnualDeDespesa[] com campos: ficha, unidadeOrcamentaria, funcao, subfuncao, programa, projeto, conta, valorOrcado, valorSuplementadoOuAnulado, valorAtualizado, saldoAtual"
+          },
+          "response": [
+            {
+              "name": "Exemplo de resposta",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"erros\": [],\n  \"mensagens\": [],\n  \"resultado\": {\n    \"orcamentoAnualDeDespesa\": [\n      {\n        \"ficha\": \"30001\",\n        \"unidadeOrcamentaria\": \"01.001.000 - GABINETE E SECRETARIA DA CAMARA\",\n        \"funcao\": \"01 - LEGISLATIVA\",\n        \"subfuncao\": \"031 - AÇÃO LEGISLATIVA\",\n        \"programa\": \"0101 - ATIVIDADES LEGISLATIVAS DE DIREÇÃO\",\n        \"projeto\": \"2.801 - DESPESA DE PESSOAL - VEREADORES E ASSESSORES\",\n        \"conta\": \"31901100 - VENCIMENTOS E VANTAGENS FIXAS - PESSOAL CIVIL\",\n        \"valorOrcado\": 3300000,\n        \"valorSuplementadoOuAnulado\": 0,\n        \"valorAtualizado\": 3300000,\n        \"saldoAtual\": 1193556.92\n      }\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Livro de Lançamentos",
+      "description": "Dados sobre a movimentação financeira em ordem cronológica.",
+      "item": [
+        {
+          "name": "GET Livro de Lançamentos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/relatorios/livro_de_lancamentos?exercicio={{exercicio}}&unidade_gestora={{unidade_gestora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "relatorios",
+                "livro_de_lancamentos"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal. Tipo N — 4 dígitos. Ex: 2024",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora. Tipo N. Consulte o endpoint de Unidades Gestoras.",
+                  "disabled": false
+                },
+                {
+                  "key": "data_inicial",
+                  "value": "",
+                  "description": "[OPCIONAL] Data inicial dos lançamentos. Tipo D — formato yyyy-mm-dd. Ex: 2024-01-01",
+                  "disabled": true
+                },
+                {
+                  "key": "data_final",
+                  "value": "",
+                  "description": "[OPCIONAL] Data final dos lançamentos. Tipo D — formato yyyy-mm-dd. Ex: 2024-12-31",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Retorna a movimentação financeira em ordem cronológica (débitos e créditos com saldo corrente).\n\n**Obrigatórios:** exercicio, unidade_gestora\n\n**Resposta:** resultado.livroDeLancamentos[] com campos: data, numero, cheque, receitaOuDespesa, descricao, deposito, retirada, saldo\n\n**Nota:** O campo receitaOuDespesa indica código da receita (se deposito > 0) ou empenho da despesa (se retirada > 0)."
+          },
+          "response": [
+            {
+              "name": "Exemplo de resposta",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"erros\": [],\n  \"mensagens\": [],\n  \"resultado\": {\n    \"livroDeLancamentos\": [\n      {\n        \"data\": \"2024-01-15\",\n        \"numero\": \"00000051093\",\n        \"cheque\": \"TRANSF.\",\n        \"receitaOuDespesa\": \"\",\n        \"descricao\": \"TR, 020451-0 P/A 1849-X F-1.500.000\",\n        \"deposito\": 1252.05,\n        \"retirada\": 0,\n        \"saldo\": 45884268.30\n      }\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Licitações",
+      "description": "Procedimento administrativo formal em que a Administração Pública convoca, mediante condições estabelecidas em ato próprio (edital ou convite), empresas interessadas na apresentação de propostas para o oferecimento de bens e/ou serviços.",
+      "item": [
+        {
+          "name": "GET Licitações",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/relatorios/licitacoes?unidade_gestora={{unidade_gestora}}&exercicio_de_criacao={{exercicio}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "relatorios",
+                "licitacoes"
+              ],
+              "query": [
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora. Tipo N. Consulte o endpoint de Unidades Gestoras.",
+                  "disabled": false
+                },
+                {
+                  "key": "exercicio_de_criacao",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício de criação da licitação. Tipo N — 4 dígitos. Ex: 2024",
+                  "disabled": false
+                },
+                {
+                  "key": "mes_de_criacao",
+                  "value": "",
+                  "description": "[OPCIONAL] Mês de criação da licitação. Tipo M — número de 01 a 12.",
+                  "disabled": true
+                },
+                {
+                  "key": "mes_de_abertura",
+                  "value": "",
+                  "description": "[OPCIONAL] Mês de abertura da licitação. Tipo M — número de 01 a 12.",
+                  "disabled": true
+                },
+                {
+                  "key": "exercicio_de_abertura",
+                  "value": "",
+                  "description": "[OPCIONAL] Exercício de abertura da licitação. Tipo N — 4 dígitos.",
+                  "disabled": true
+                },
+                {
+                  "key": "mes_de_homologacao",
+                  "value": "",
+                  "description": "[OPCIONAL] Mês de homologação da licitação. Tipo M — número de 01 a 12.",
+                  "disabled": true
+                },
+                {
+                  "key": "exercicio_de_homologacao",
+                  "value": "",
+                  "description": "[OPCIONAL] Exercício de homologação. Tipo N — 4 dígitos. Deve ser >= exercicio_de_abertura.",
+                  "disabled": true
+                },
+                {
+                  "key": "modalidade",
+                  "value": "",
+                  "description": "[OPCIONAL] ID da modalidade da licitação. Tipo N. Consulte a API de dados complementares.",
+                  "disabled": true
+                },
+                {
+                  "key": "tipo_de_licitacao",
+                  "value": "",
+                  "description": "[OPCIONAL] ID do tipo de licitação. Tipo N. Consulte a API de dados complementares.",
+                  "disabled": true
+                },
+                {
+                  "key": "objeto_licitatorio",
+                  "value": "",
+                  "description": "[OPCIONAL] Objeto licitatório. Tipo T — texto livre.",
+                  "disabled": true
+                },
+                {
+                  "key": "numero_do_processo",
+                  "value": "",
+                  "description": "[OPCIONAL] Número do processo da licitação. Tipo N.",
+                  "disabled": true
+                },
+                {
+                  "key": "situacao_do_processo",
+                  "value": "",
+                  "description": "[OPCIONAL] ID da situação do processo. Tipo T. Consulte a API de dados complementares.",
+                  "disabled": true
+                },
+                {
+                  "key": "situacao_da_licitacao",
+                  "value": "",
+                  "description": "[OPCIONAL] ID da situação da licitação. Tipo N. Consulte a API de dados complementares.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Retorna as licitações com itens, contratos e aditivos.\n\n**Obrigatórios:** unidade_gestora, exercicio_de_criacao\n\n**Resposta:** resultado.licitacoes[] com campos: numeroDoProcesso, modalidade, tipo, objeto, valor, datas (aditivo, abertura, edital, homologacao, julgamento, adjudicacao, publicacao, prazoDeExecucao), situacao, itensDaLicitacao[], contratos[]\n\n**Atenção:** exercicio_de_homologacao deve ser >= exercicio_de_abertura (erro 85 caso contrário)."
+          },
+          "response": [
+            {
+              "name": "Exemplo de resposta",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"erros\": [],\n  \"mensagens\": [],\n  \"resultado\": {\n    \"licitacoes\": [\n      {\n        \"numeroDoProcesso\": \"000036/2024 / O\",\n        \"modalidade\": \"Dispensa\",\n        \"tipo\": \"Menor Preço\",\n        \"objeto\": \"locação de imóveis\",\n        \"valor\": 164774.16,\n        \"datas\": {\n          \"aditivo\": \"2024-01-02\",\n          \"abertura\": \"2024-01-15\",\n          \"edital\": \"\",\n          \"homologacao\": \"2024-01-15\",\n          \"julgamento\": \"2024-01-15\",\n          \"adjudicacao\": \"2024-01-15\",\n          \"publicacao\": \"\",\n          \"prazoDeExecucao\": \"\"\n        },\n        \"situacao\": \"Finalizado\",\n        \"itensDaLicitacao\": [\n          {\n            \"codigoDoProduto\": \"43651\",\n            \"produto\": \"LOCAÇÃO DE IMÓVEL\",\n            \"complemento\": \"Locação de imóvel para uso administrativo.\",\n            \"vencedor\": \"NOME DO VENCEDOR\",\n            \"fonteDeRecursos\": \"\",\n            \"valorUnitario\": \"446.07\",\n            \"quantidade\": \"12\",\n            \"unidadeDeMedida\": \"SERV\",\n            \"valorTotal\": \"5352.84\"\n          }\n        ],\n        \"contratos\": [\n          {\n            \"numero\": \"\",\n            \"codigo\": \"\",\n            \"objeto\": \"Contrato de locação de imóvel.\",\n            \"contratado\": \"NOME DO CONTRATADO\",\n            \"cpfOuCnpj\": \"00.000.000/0001-00\",\n            \"datas\": {\n              \"assinatura\": \"2024-01-20\",\n              \"publicacao\": \"2024-01-20\",\n              \"vigencia\": \"2024-12-31\"\n            },\n            \"valorGlobal\": 21487.68,\n            \"itensDoContrato\": {\n              \"codigoDoAditivo\": \"00000007418\",\n              \"codigoOriginal\": \"00000001091\",\n              \"numeroDoAditivo\": \"1\",\n              \"numeroOriginal\": \"0029/2024\",\n              \"tipoDeAlteracao\": \"1 - Acréscimo\",\n              \"termoDoAditivo\": \"04 - Reajuste\"\n            }\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dados Complementares",
+      "description": "Endpoints auxiliares para descobrir os IDs válidos a serem usados como parâmetros nos endpoints de relatórios.\n\nBase path: /api/dados_complementares/",
+      "item": [
+        {
+          "name": "Unidades Gestoras",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/unidades_gestoras",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "unidades_gestoras"
+              ],
+              "query": []
+            },
+            "description": "Retorna todas as unidades gestoras disponíveis.\n\n**Nenhum parâmetro obrigatório.**\n\n**Usado por:** Receita, Despesa, Livro de Lançamentos, Licitações"
+          },
+          "response": []
+        },
+        {
+          "name": "Unidades Orçamentárias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/unidades_orcamentarias?exercicio={{exercicio}}&unidade_gestora={{unidade_gestora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "unidades_orcamentarias"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal — 4 dígitos.",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora.",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Retorna as unidades orçamentárias de uma unidade gestora.\n\n**Usado por:** Despesa (unidade_orcamentaria), Orçamento Anual de Despesa (unidade_orcamentaria)"
+          },
+          "response": []
+        },
+        {
+          "name": "Fontes de Recursos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/fontes_de_recursos?exercicio={{exercicio}}&unidade_gestora={{unidade_gestora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "fontes_de_recursos"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal — 4 dígitos.",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora.",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Retorna as fontes de recursos disponíveis.\n\n**Usado por:** Receita (fonte_de_recurso), Despesa (fonte_de_recurso)"
+          },
+          "response": []
+        },
+        {
+          "name": "Receitas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/receitas?exercicio={{exercicio}}&unidade_gestora={{unidade_gestora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "receitas"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal — 4 dígitos.",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora.",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Retorna os códigos e nomes de receitas disponíveis.\n\n**Usado por:** Receita (codigo_da_receita), Orçamento Anual de Receita (codigo_da_receita)"
+          },
+          "response": []
+        },
+        {
+          "name": "CO TCE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/co_tce?exercicio={{exercicio}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "co_tce"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal — 4 dígitos.",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Retorna os códigos de acompanhamento TCE (Tribunal de Contas do Estado).\n\n**Usado por:** Receita (co_tce), Despesa (co_tce)"
+          },
+          "response": []
+        },
+        {
+          "name": "CO AUX",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/co_aux?exercicio={{exercicio}}&unidade_gestora={{unidade_gestora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "co_aux"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal — 4 dígitos.",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora.",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Retorna os códigos auxiliares de acompanhamento.\n\n**Usado por:** Receita (co_aux), Despesa (co_aux)"
+          },
+          "response": []
+        },
+        {
+          "name": "Funções",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/funcoes?exercicio={{exercicio}}&unidade_gestora={{unidade_gestora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "funcoes"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal — 4 dígitos.",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora.",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Retorna as funções orçamentárias disponíveis.\n\n**Usado por:** Despesa (funcao), Orçamento Anual de Despesa (funcao)"
+          },
+          "response": []
+        },
+        {
+          "name": "Subfunções",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/subfuncoes?exercicio={{exercicio}}&unidade_gestora={{unidade_gestora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "subfuncoes"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal — 4 dígitos.",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora.",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Retorna as subfunções orçamentárias disponíveis.\n\n**Usado por:** Despesa (subfuncao), Orçamento Anual de Despesa (subfuncao)"
+          },
+          "response": []
+        },
+        {
+          "name": "Programas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/programas?exercicio={{exercicio}}&unidade_gestora={{unidade_gestora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "programas"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal — 4 dígitos.",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora.",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Retorna os programas orçamentários disponíveis.\n\n**Usado por:** Despesa (programa), Orçamento Anual de Despesa (programa)"
+          },
+          "response": []
+        },
+        {
+          "name": "Projetos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/projetos?exercicio={{exercicio}}&unidade_gestora={{unidade_gestora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "projetos"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal — 4 dígitos.",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora.",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Retorna os projetos orçamentários disponíveis.\n\n**Usado por:** Despesa (projeto), Orçamento Anual de Despesa (projeto)"
+          },
+          "response": []
+        },
+        {
+          "name": "Categorias Econômicas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/categorias_economicas?exercicio={{exercicio}}&unidade_gestora={{unidade_gestora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "categorias_economicas"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal — 4 dígitos.",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora.",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Retorna as categorias econômicas de despesa disponíveis.\n\n**Usado por:** Despesa (categoria_economica)"
+          },
+          "response": []
+        },
+        {
+          "name": "Tipos de Despesas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/tipos_de_despesas?exercicio={{exercicio}}&unidade_gestora={{unidade_gestora}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "tipos_de_despesas"
+              ],
+              "query": [
+                {
+                  "key": "exercicio",
+                  "value": "{{exercicio}}",
+                  "description": "[OBRIGATÓRIO] Exercício fiscal — 4 dígitos.",
+                  "disabled": false
+                },
+                {
+                  "key": "unidade_gestora",
+                  "value": "{{unidade_gestora}}",
+                  "description": "[OBRIGATÓRIO] ID da unidade gestora.",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Retorna os tipos de despesa disponíveis.\n\n**Usado por:** Despesa (tipo_de_despesa)"
+          },
+          "response": []
+        },
+        {
+          "name": "Tipos de Empenhos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/tipos_de_empenhos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "tipos_de_empenhos"
+              ],
+              "query": []
+            },
+            "description": "Retorna os tipos de empenho disponíveis.\n\n**Nenhum parâmetro obrigatório.**\n\nValores conhecidos: EO (Empenho Ordinário), EG (Empenho Global), EE (Empenho Estimativo), SE (Subempenho).\n\n**Usado por:** Despesa (tipo_de_empenho)"
+          },
+          "response": []
+        },
+        {
+          "name": "Tipos de Licitação",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/tipos_de_licitacao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "tipos_de_licitacao"
+              ],
+              "query": []
+            },
+            "description": "Retorna os tipos de licitação disponíveis.\n\n**Nenhum parâmetro obrigatório.**\n\nValores conhecidos: 1=Menor Preço, 2=Melhor Técnica, 3=Técnica e Preço, 4=Maior Lance ou Oferta.\n\n**Usado por:** Licitações (tipo_de_licitacao)"
+          },
+          "response": []
+        },
+        {
+          "name": "Situações da Licitação",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/situacoes_da_licitacao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "situacoes_da_licitacao"
+              ],
+              "query": []
+            },
+            "description": "Retorna as situações possíveis de uma licitação.\n\n**Nenhum parâmetro obrigatório.**\n\nValores conhecidos: 10=Irá ocorrer, 20=Em andamento, 30=Finalizado.\n\n**Usado por:** Licitações (situacao_da_licitacao)"
+          },
+          "response": []
+        },
+        {
+          "name": "Situações do Processo da Licitação",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dados_complementares/processos_da_licitacao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dados_complementares",
+                "processos_da_licitacao"
+              ],
+              "query": []
+            },
+            "description": "Retorna as situações possíveis do processo licitatório.\n\n**Nenhum parâmetro obrigatório.**\n\nValores conhecidos: 00=Apenas os ativos, 01=Anulado/Cancelado, 02=Suspenso/Em recurso, 03=Deserto.\n\n**Usado por:** Licitações (situacao_do_processo)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
