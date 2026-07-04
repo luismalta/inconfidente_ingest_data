@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+
+# Secrets
+.env
+
+# Downloaded portal data (pesado, regenerável via download_transparencia.py)
+data/
+
+# Runtime logs
+*.log
+
+# Local docker override (volume externo específico da máquina)
+docker-compose.override.yml
+
+# Agent tooling / scratch
+.superpowers/
+.claude/
