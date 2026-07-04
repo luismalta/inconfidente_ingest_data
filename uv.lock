@@ -3,7 +3,7 @@ revision = 3
 requires-python = ">=3.11"
 
 [[package]]
-name = "data-hub"
+name = "inconfidente-ingest-data"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
